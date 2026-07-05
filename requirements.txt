@@ -1,0 +1,13 @@
+# Core runtime dependencies for a laptop or desktop.
+# On a Jetson Nano, see requirements-jetson.txt instead, because torch and
+# torchvision have to come from NVIDIA's prebuilt wheels there.
+
+ultralytics>=8.0.0
+opencv-python>=4.7.0
+numpy>=1.23.0
+PyYAML>=6.0
+requests>=2.28.0
+
+# Real GPS hardware (USB dongle). Skip these if you use the 'fixed' provider.
+pyserial>=3.5
+pynmea2>=1.19.0

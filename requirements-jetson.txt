@@ -1,0 +1,21 @@
+# Dependencies for the NVIDIA Jetson Nano (JetPack 4.6, Python 3.6 to 3.8).
+#
+# The Nano is an ARM64 (aarch64) device with an older CUDA stack, so you cannot
+# just `pip install torch`. PyTorch and torchvision must come from NVIDIA's
+# prebuilt wheels that match your JetPack version. OpenCV usually ships with
+# JetPack already. See docs/JETSON_SETUP.md for the full walkthrough.
+#
+# 1. Install the NVIDIA PyTorch wheel that matches your JetPack:
+#      https://forums.developer.nvidia.com/t/pytorch-for-jetson/72048
+# 2. Build torchvision from source to match that torch version.
+# 3. Then install the packages below.
+
+ultralytics>=8.0.0
+numpy>=1.19.0
+PyYAML>=6.0
+requests>=2.28.0
+pyserial>=3.5
+pynmea2>=1.19.0
+
+# Do NOT add torch, torchvision, or opencv-python here. On the Nano those come
+# from NVIDIA's wheels and the JetPack system packages, not from PyPI.

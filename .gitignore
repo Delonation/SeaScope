@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+demo_env/
+venv/
+.venv/
+env/
+
+# Model weights are large. Track them with Git LFS or download on setup instead.
+*.pt
+*.onnx
+*.engine
+*.torchscript
+
+# Sample videos are large. Keep them out of the repo.
+*.mp4
+*.mov
+*.avi
+*.mkv
+
+# Runtime output: the sightings database, snapshots, and exports.
+data/output/
+data/frames/
+
+# OS and editor cruft
+.DS_Store
+.idea/
+.vscode/
+*.swp

@@ -1,0 +1,31 @@
+[Unit]
+Description=SeaScope marine wildlife detection and geo-logging
+# Wait for the network target, but do not fail if there is no network. SeaScope
+# is offline first, so it should start regardless.
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+
+# Edit these three to match your device.
+User=jetson
+WorkingDirectory=/home/jetson/CA-Sea
+ExecStart=/usr/bin/python3 -m seascope.cli run --no-display
+
+# Make the package importable if you did not `pip install -e .`.
+Environment=PYTHONPATH=/home/jetson/CA-Sea/src
+# Run headless on the field device.
+Environment=SEASCOPE_DISPLAY=0
+
+# Restart automatically if it ever crashes, with a short backoff so a crash loop
+# does not hammer the device.
+Restart=always
+RestartSec=5
+
+# Send logs to the journal. View them with: journalctl -u seascope -f
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "seascope"
+version = "1.0.0"
+description = "Edge marine wildlife detection and geo-logging for the NVIDIA Jetson Nano."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Hammad Abid Hussain" }]
+keywords = ["yolo", "object-detection", "jetson", "wildlife", "gps", "geojson", "sea-turtle", "conservation"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+    "Topic :: Scientific/Engineering :: GIS",
+]
+
+dependencies = [
+    "ultralytics>=8.0.0",
+    "opencv-python>=4.7.0",
+    "numpy>=1.23.0",
+    "PyYAML>=6.0",
+    "requests>=2.28.0",
+]
+
+[project.optional-dependencies]
+# Real GPS hardware support. Not needed for the 'fixed' or 'none' providers.
+gps = ["pyserial>=3.5", "pynmea2>=1.19.0"]
+# Development and testing.
+dev = ["pytest>=7.0", "pytest-cov>=4.0"]
+
+[project.urls]
+Homepage = "https://github.com/Delonation/CA-Sea"
+Repository = "https://github.com/Delonation/CA-Sea"
+
+[project.scripts]
+seascope = "seascope.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

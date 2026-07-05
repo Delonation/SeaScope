@@ -1,0 +1,53 @@
+# SeaScope configuration.
+#
+# Every value here has a default in src/seascope/config.py, so you only need to
+# set the things you want to change. A few values can also be overridden with
+# environment variables (SEASCOPE_SOURCE, SEASCOPE_DEVICE, SEASCOPE_GPS_PROVIDER,
+# SEASCOPE_SERIAL_PORT, SEASCOPE_SYNC_ENDPOINT, SEASCOPE_DISPLAY).
+
+detector:
+  # The Open Images ("oiv7") weights include a "Turtle" and "Sea turtle" class.
+  # yolov8s is a good balance of speed and accuracy on the Nano. Use yolov8n for
+  # more speed, yolov8l for more accuracy on a bigger machine.
+  weights: models/yolov8s-oiv7.pt
+  target_species:
+    - turtle
+  confidence: 0.35
+  iou: 0.45
+  image_size: 640
+  device: auto          # auto picks CUDA on the Jetson, CPU on a laptop
+  frame_stride: 1       # bump to 2 or 3 on the Nano for a smoother preview
+
+gps:
+  # serial = USB GPS dongle, gpsd = gpsd daemon, fixed = one static coordinate,
+  # none = record sightings without a location.
+  provider: fixed
+  serial_port: /dev/ttyUSB0
+  baud_rate: 9600
+  gpsd_host: 127.0.0.1
+  gpsd_port: 2947
+  # Used by the 'fixed' provider and as a fallback before the first real fix.
+  fixed_lat: 25.0343
+  fixed_lon: -77.3963
+
+storage:
+  database: data/output/sightings.db
+  snapshot_dir: data/output/snapshots
+  save_snapshots: true
+
+alerts:
+  console: true
+  cooldown_seconds: 30    # do not re-log the same species more often than this
+  webhook_url: ""         # optional: POST each new sighting here
+
+sync:
+  enabled: false          # set true and fill in the endpoint to push to a server
+  endpoint: ""
+  api_token: ""
+  interval_seconds: 60
+  batch_size: 50
+
+pipeline:
+  source: data/samples/st2.mp4   # a file path, a camera index like "0", or a URL
+  display: true                  # set false for a headless field device
+  loop: false
